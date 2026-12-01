@@ -64,8 +64,21 @@
             z-index: 2;
         }
 
+        /* ضبط طبقة الخطوة الأولى لتكون في أسفل الصفحة تماماً */
+        .bottom-layer {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        /* زر أخضر وبالأسفل */
         .action-btn {
-            background: linear-gradient(135deg, #ff9800, #f57c00);
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
             color: #fff;
             font-size: 22px;
             font-weight: bold;
@@ -80,7 +93,7 @@
 
         .action-btn:hover {
             transform: scale(1.05);
-            background: linear-gradient(135deg, #f57c00, #e65100);
+            background: linear-gradient(135deg, #2E7D32, #1B5E20);
         }
 
         @keyframes bounce {
@@ -99,7 +112,7 @@
             gap: 15px;
             width: 100%;
             max-width: 400px;
-            border: 2px solid #ff9800;
+            border: 2px solid #4CAF50;
         }
 
         .form-box input {
@@ -208,7 +221,7 @@
             background: rgba(255, 255, 255, 0.08);
             padding: 12px 15px;
             border-radius: 8px;
-            border-right: 4px solid #ff9800;
+            border-right: 4px solid #4CAF50;
         }
 
         .hidden {
@@ -223,16 +236,18 @@
         <img src="001.jpg" alt="صورة الموبايل" class="mobile-img">
     </div>
 
-    <div id="step1-container" class="content-layer hidden">
+    <!-- زر اضغط للتسجيل أصبح في الأسفل -->
+    <div id="step1-container" class="bottom-layer hidden">
         <button class="action-btn" onclick="showForm()">اضغط للتسجيل</button>
     </div>
 
+    <!-- مربعات النوافذ الأخرى تبقى في المنتصف -->
     <div id="step2-container" class="content-layer hidden">
         <div class="form-box">
             <h3 style="color: #fff; text-align: center; margin-bottom: 10px;">سجل بياناتك للحصول على الهدية</h3>
             <input type="text" id="username" placeholder="أدخل اسمك الكريم" required>
             <input type="tel" id="phone" placeholder="أدخل رقم هاتفك" required>
-            <button class="action-btn" style="font-size: 18px; padding: 12px; margin-top: 5px;" onclick="showWinMessage()">إرسال البيانات</button>
+            <button class="action-btn" style="font-size: 18px; padding: 12px; margin-top: 5px; width: 100%; border-radius: 8px;" onclick="showWinMessage()">إرسال البيانات</button>
         </div>
     </div>
 
@@ -253,7 +268,7 @@
                 <li><strong>جمع البيانات:</strong> سرقة المعلومات الشخصية لبيعها لشركات الإعلانات.</li>
                 <li><strong>برمجيات خبيثة:</strong> زرع فيروسات للتجسس، سرقة كلمات المرور، أو السيطرة على الجهاز.</li>
                 <li><strong>احتيال إعلاني:</strong> زيادة النقرات والزيارات لرفع أرباح المحتالين من شبكات الإعلانات.</li>
-                <li><strong>تسويق خبيث:</strong> إجبار المتصفح على زيارة مواقع مشبوهة وتسجيل عمولات وهمية.</li>
+                <li><strong>تسويق خبيث:</strong> إجبار المتصفح على زيارة مواقع مشبوهة تسجيل عمولات وهمية.</li>
                 <li><strong>اختراق الحسابات:</strong> نشر الرابط تلقائياً عبر حسابك لجهات الاتصال عند التفاعل معه.</li>
                 <li><strong>سرقة مالية:</strong> طلب "رسوم رمزية" عبر بوابات وهمية لسرقة بيانات البطاقات الائتمانية.</li>
             </ol>
