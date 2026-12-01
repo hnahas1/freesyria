@@ -64,19 +64,18 @@
             z-index: 2;
         }
 
-        /* ضبط طبقة الخطوة الأولى لتكون في أسفل الصفحة تماماً */
+        /* موضع الأزرار في أسفل الشاشة بالقرب من الحافة السفلية */
         .bottom-layer {
-            position: absolute;
+            position: fixed;
             bottom: 30px;
             left: 0;
             width: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 2;
+            z-index: 5;
         }
 
-        /* زر أخضر وبالأسفل */
         .action-btn {
             background: linear-gradient(135deg, #4CAF50, #2E7D32);
             color: #fff;
@@ -127,8 +126,8 @@
         .win-container {
             text-align: center;
             position: relative;
-            padding: 40px;
-            background: rgba(0, 0, 0, 0.75);
+            padding: 40px 25px;
+            background: rgba(0, 0, 0, 0.78);
             border-radius: 20px;
             max-width: 600px;
             width: 100%;
@@ -150,31 +149,31 @@
             margin-top: 10px;
         }
 
-        .stamp {
+        /* حاوية الختم الدائري المطابق للصورة المرفقة */
+        .stamp-wrapper {
             position: absolute;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -50%) rotate(-15deg) scale(0);
-            background: rgba(220, 20, 60, 0.9);
-            color: #fff;
-            border: 5px solid #fff;
-            padding: 20px 40px;
-            font-size: 28px;
-            font-weight: bold;
-            text-align: center;
-            border-radius: 15px;
-            box-shadow: 0 0 20px rgba(220, 20, 60, 0.8);
-            letter-spacing: 2px;
-            pointer-events: none;
+            width: 310px;
+            height: 310px;
+            transform: translate(-50%, -50%) scale(2.5);
             opacity: 0;
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
-            line-height: 1.4;
+            pointer-events: none;
+            transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.25s ease;
             z-index: 10;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
         }
 
-        .stamp.show {
-            transform: translate(-50%, -50%) rotate(-15deg) scale(1);
+        .stamp-wrapper.show {
+            transform: translate(-50%, -50%) scale(1);
             opacity: 1;
+        }
+
+        @media (max-width: 480px) {
+            .stamp-wrapper {
+                width: 270px;
+                height: 270px;
+            }
         }
 
         .awareness-layer {
@@ -191,7 +190,7 @@
             align-items: center;
             color: #fff;
             text-align: right;
-            z-index: 3;
+            z-index: 6;
         }
 
         .awareness-content {
@@ -236,12 +235,12 @@
         <img src="001.jpg" alt="صورة الموبايل" class="mobile-img">
     </div>
 
-    <!-- زر اضغط للتسجيل أصبح في الأسفل -->
+    <!-- الخطوة 1: زر اضغط للتسجيل في الأسفل -->
     <div id="step1-container" class="bottom-layer hidden">
         <button class="action-btn" onclick="showForm()">اضغط للتسجيل</button>
     </div>
 
-    <!-- مربعات النوافذ الأخرى تبقى في المنتصف -->
+    <!-- الخطوة 2: مربع إدخال البيانات -->
     <div id="step2-container" class="content-layer hidden">
         <div class="form-box">
             <h3 style="color: #fff; text-align: center; margin-bottom: 10px;">سجل بياناتك للحصول على الهدية</h3>
@@ -251,16 +250,53 @@
         </div>
     </div>
 
+    <!-- الخطوة 3: رسالة الفوز والختم الدائري -->
     <div id="step3-container" class="content-layer hidden">
         <div class="win-container">
             <div class="win-text" id="winTextDisplay"></div>
-            <div id="redStamp" class="stamp">
-                تحذير<br>أي رابط مثل هذا فهو وهمي<br>لا تضغط على مثله
+            
+            <!-- الختم الدائري مطابق للصورة المرفقة -->
+            <div id="redStamp" class="stamp-wrapper">
+                <svg viewBox="0 0 400 400" width="100%" height="100%">
+                    <g transform="rotate(-14 200 200)">
+                        <!-- الإطار الدائري الخارجي السميك -->
+                        <circle cx="200" cy="200" r="158" fill="rgba(255, 255, 255, 0.92)" stroke="#e60000" stroke-width="9"/>
+                        <!-- الإطار الدائري الأوسط -->
+                        <circle cx="200" cy="200" r="144" fill="none" stroke="#e60000" stroke-width="3"/>
+                        <!-- الإطار الدائري الداخلي -->
+                        <circle cx="200" cy="200" r="108" fill="none" stroke="#e60000" stroke-width="4.5"/>
+
+                        <!-- النجوم الثلاث العلوية -->
+                        <polygon points="200,59 203,68 212,68 205,73 208,82 200,76 192,82 195,73 188,68 197,68" fill="#e60000"/>
+                        <polygon points="168,65 170,71 177,71 172,75 174,81 168,77 162,81 164,75 159,71 166,71" fill="#e60000"/>
+                        <polygon points="232,65 234,71 241,71 236,75 238,81 232,77 226,81 228,75 223,71 230,71" fill="#e60000"/>
+
+                        <!-- النجوم الثلاث السفلية -->
+                        <polygon points="200,318 203,327 212,327 205,332 208,341 200,335 192,341 195,332 188,327 197,327" fill="#e60000"/>
+                        <polygon points="168,313 170,319 177,319 172,323 174,329 168,325 162,329 164,323 159,319 166,319" fill="#e60000"/>
+                        <polygon points="232,313 234,319 241,319 236,323 238,329 232,325 226,329 228,323 223,319 230,319" fill="#e60000"/>
+
+                        <!-- كلمة تحذير في الأعلى -->
+                        <text x="200" y="148" text-anchor="middle" fill="#e60000" font-size="38" font-weight="bold" font-family="Cairo, Tahoma, sans-serif">تحذير</text>
+
+                        <!-- المستطيل المائل في المنتصف -->
+                        <rect x="22" y="168" width="356" height="66" fill="#ffffff" stroke="#e60000" stroke-width="5.5"/>
+                        <text x="200" y="212" text-anchor="middle" fill="#e60000" font-size="27" font-weight="bold" font-family="Cairo, Tahoma, sans-serif">أي رابط مثل هذا فهو وهمي</text>
+
+                        <!-- عبارة لا تضغط على مثله في الأسفل -->
+                        <text x="200" y="268" text-anchor="middle" fill="#e60000" font-size="19" font-weight="bold" font-family="Cairo, Tahoma, sans-serif">لا تضغط على مثله</text>
+                    </g>
+                </svg>
             </div>
         </div>
-        <button id="readMoreBtn" class="action-btn hidden" style="margin-top: 25px; font-size: 18px; padding: 10px 30px;" onclick="showAwareness()">اقرأ المزيد</button>
     </div>
 
+    <!-- زر اقرأ المزيد في أسفل الشاشة مثل زر التسجيل تماماً -->
+    <div id="readMoreLayer" class="bottom-layer hidden">
+        <button id="readMoreBtn" class="action-btn" onclick="showAwareness()">اقرأ المزيد</button>
+    </div>
+
+    <!-- الخطوة 4: صفحة التوعية النهائية -->
     <div id="step4-container" class="awareness-layer hidden">
         <div class="awareness-content">
             <h2>الهدف الحقيقي من روابط الهدايا الوهمية يقتصر على:</h2>
@@ -268,7 +304,7 @@
                 <li><strong>جمع البيانات:</strong> سرقة المعلومات الشخصية لبيعها لشركات الإعلانات.</li>
                 <li><strong>برمجيات خبيثة:</strong> زرع فيروسات للتجسس، سرقة كلمات المرور، أو السيطرة على الجهاز.</li>
                 <li><strong>احتيال إعلاني:</strong> زيادة النقرات والزيارات لرفع أرباح المحتالين من شبكات الإعلانات.</li>
-                <li><strong>تسويق خبيث:</strong> إجبار المتصفح على زيارة مواقع مشبوهة تسجيل عمولات وهمية.</li>
+                <li><strong>تسويق خبيث:</strong> إجبار المتصفح على زيارة مواقع مشبوهة وتسجيل عمولات وهمية.</li>
                 <li><strong>اختراق الحسابات:</strong> نشر الرابط تلقائياً عبر حسابك لجهات الاتصال عند التفاعل معه.</li>
                 <li><strong>سرقة مالية:</strong> طلب "رسوم رمزية" عبر بوابات وهمية لسرقة بيانات البطاقات الائتمانية.</li>
             </ol>
@@ -322,13 +358,14 @@
             setTimeout(function() {
                 document.getElementById('redStamp').classList.add('show');
                 setTimeout(function() {
-                    document.getElementById('readMoreBtn').classList.remove('hidden');
-                }, 1000);
+                    document.getElementById('readMoreLayer').classList.remove('hidden');
+                }, 800);
             }, 3000);
         }
 
         function showAwareness() {
             document.getElementById('step3-container').classList.add('hidden');
+            document.getElementById('readMoreLayer').classList.add('hidden');
             document.getElementById('step4-container').classList.remove('hidden');
         }
     </script>
